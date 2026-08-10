@@ -1,49 +1,313 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Teresia Elijah | Data Scientist & Data Analyst</title>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teresia M. Elijah — Data Scientist | Data Analyst | Data Engineer</title>
+<style>
+  :root{
+    --ink:#111827;
+    --slate:#374151;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --bg:#ffffff;
+    --bg-soft:#f8fafc;
+    --accent:#2563eb;
+    --accent-soft:#eef2ff;
+    --radius:12px;
+    --max:960px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
 
+  header.site{
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(6px); z-index:10;
+  }
+  nav.site{
+    max-width:var(--max); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  nav.site .brand{font-weight:700; font-size:16px; color:var(--ink);}
+  nav.site ul{list-style:none; display:flex; gap:24px; margin:0; padding:0;}
+  nav.site ul li a{color:var(--slate); font-size:14px; font-weight:500;}
+
+  .hero{
+    padding:72px 0 56px;
+    background:linear-gradient(180deg,var(--bg-soft) 0%, var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{
+    text-transform:uppercase; letter-spacing:.08em; font-size:12px;
+    color:var(--accent); font-weight:700; margin-bottom:14px;
+  }
+  .hero h1{font-size:40px; margin:0 0 10px; color:var(--ink); letter-spacing:-.02em;}
+  .hero .role{font-size:18px; color:var(--slate); font-weight:600; margin-bottom:18px;}
+  .hero p.lead{font-size:16px; color:var(--muted); max-width:620px; margin:0 0 26px;}
+  .hero .cta{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:11px 20px; border-radius:8px; font-size:14px; font-weight:600;
+  }
+  .btn.primary{background:var(--accent); color:#fff;}
+  .btn.primary:hover{background:#1d4ed8; text-decoration:none;}
+  .btn.ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  h2.section-title{
+    font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); font-weight:700; margin:0 0 8px;
+  }
+  h2.section-heading{font-size:26px; margin:0 0 28px; color:var(--ink); letter-spacing:-.01em;}
+
+  .about p{font-size:16px; color:var(--slate); max-width:720px;}
+
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
+  }
+  .skill-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; background:var(--bg-soft);
+  }
+  .skill-card h3{font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px;}
+  .skill-card p{margin:0; font-size:14px; color:var(--slate);}
+
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .project-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:22px; background:var(--bg);
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .project-card h3{margin:0; font-size:17px; color:var(--ink);}
+  .project-card .impact{
+    display:inline-block; align-self:flex-start; background:var(--accent-soft); color:var(--accent);
+    font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;
+  }
+  .project-card p{margin:0; font-size:14px; color:var(--slate);}
+  .project-card .stack{font-size:12px; color:var(--muted); margin-top:auto; padding-top:8px; border-top:1px dashed var(--line);}
+
+  .timeline{border-left:2px solid var(--line); margin-left:6px; padding-left:26px;}
+  .timeline-item{position:relative; padding-bottom:30px;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:""; position:absolute; left:-33px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--accent); border:2px solid #fff; box-shadow:0 0 0 2px var(--accent);
+  }
+  .timeline-item .when{font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em;}
+  .timeline-item h3{margin:4px 0 2px; font-size:16px; color:var(--ink);}
+  .timeline-item .org{font-size:13px; color:var(--slate); font-weight:600; margin-bottom:6px;}
+  .timeline-item p{margin:0; font-size:14px; color:var(--slate);}
+
+  .edu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
+  .edu-card{border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px;}
+  .edu-card .when{font-size:12px; color:var(--muted); font-weight:600;}
+  .edu-card h3{margin:6px 0 2px; font-size:15px; color:var(--ink);}
+  .edu-card p{margin:0; font-size:13px; color:var(--slate);}
+
+  footer.site{
+    background:var(--ink); color:#e5e7eb; padding:48px 0 32px;
+  }
+  footer.site h2{color:#fff; font-size:22px; margin:0 0 10px;}
+  footer.site p{color:#9ca3af; font-size:14px; max-width:520px; margin:0 0 22px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .contact-links a{
+    border:1px solid #374151; color:#e5e7eb; padding:9px 16px; border-radius:8px; font-size:14px;
+  }
+  .contact-links a:hover{border-color:var(--accent); color:#fff; text-decoration:none;}
+  .fine{color:#6b7280; font-size:12px; margin-top:32px;}
+</style>
+</head>
 <body>
 
-    <h1>Teresia Elijah</h1>
-
-    <h2>Data Scientist | Data Analyst</h2>
-
-    <p>
-        Welcome to my portfolio. I use data, analytics and machine learning
-        to solve business problems and turn data into actionable insights.
-    </p>
-
-    <h2>About Me</h2>
-
-    <p>
-        I have experience working with Python, SQL, BigQuery, data
-        visualization, ETL pipelines and automated reporting.
-    </p>
-
-    <h2>Projects</h2>
-
-    <h3>Data Analytics Projects</h3>
-    <p>Coming soon...</p>
-
-    <h2>Skills</h2>
-
+<header class="site">
+  <nav class="site">
+    <div class="brand">Teresia M. Elijah</div>
     <ul>
-        <li>Python</li>
-        <li>SQL</li>
-        <li>BigQuery</li>
-        <li>Power BI</li>
-        <li>Metabase</li>
-        <li>Looker Studio</li>
-        <li>Machine Learning</li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+  </nav>
+</header>
 
-    <h2>Contact</h2>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Teresia M. Elijah</h1>
+    <div class="role">Data Scientist · Data Analyst · Data Engineer</div>
+    <p class="lead">I turn messy, real-world data into decisions that matter — building the pipelines, models, and dashboards that help businesses understand their customers and act on it. 3+ years of experience across fintech and telco data in Kenya and across Africa.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:elijahteresia@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+  </div>
+</section>
 
-    <p>
-        <a href="https://github.com/tess8820">GitHub</a>
-    </p>
+<section id="about">
+  <div class="wrap about">
+    <h2 class="section-title">About</h2>
+    <h2 class="section-heading">A little about my work</h2>
+    <p>I'm a results-driven data professional with 3+ years of experience transforming complex datasets into actionable business insight — from predictive models and automated data pipelines to executive-level dashboards that drive real decisions. My work has reduced operational costs by 40% through automation, improved query performance by 25%, and helped lending teams make sharper, faster decisions through credit scoring and customer segmentation. I work comfortably across Python, SQL, machine learning, and cloud platforms like GCP, and I care as much about the story the data tells as I do about the pipeline that gets it there.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <h2 class="section-heading">What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Data Science &amp; ML</h3>
+        <p>Python (Pandas, NumPy, Scikit-Learn, TensorFlow) · R · Statistical Modeling · Predictive Analytics · Classification &amp; Regression · Feature Engineering · NLP</p>
+      </div>
+      <div class="skill-card">
+        <h3>Databases &amp; Warehousing</h3>
+        <p>MySQL · MSSQL · PostgreSQL · Google BigQuery · Data Warehousing</p>
+      </div>
+      <div class="skill-card">
+        <h3>Visualization &amp; BI</h3>
+        <p>Tableau · Power BI · Looker Studio · Metabase · Matplotlib · Seaborn · Plotly · ggplot2</p>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud &amp; Data Engineering</h3>
+        <p>Google Cloud Platform · ETL Pipelines (Airflow) · Data Migration · Data Marts · Automated Reporting</p>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Workflow</h3>
+        <p>Git · Docker · JIRA · DBeaver · Azure Data Studio · Jupyter Notebooks · Excel (Power Query, Pivot Tables, VBA)</p>
+      </div>
+      <div class="skill-card">
+        <h3>Leadership &amp; Governance</h3>
+        <p>Data Governance · Stakeholder Management · Team Leadership · Agile Methodologies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Projects</h2>
+    <h2 class="section-heading">Data analytics projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="impact">+35% lending accuracy</span>
+        <h3>Credit Scoring Model</h3>
+        <p>Architected and deployed a credit scoring model to improve lending decision accuracy, using repayment history, income trends, and demographic patterns to assess borrower risk and enable targeted marketing to high-value customers.</p>
+        <div class="stack">Python · Scikit-Learn · SQL · BigQuery</div>
+      </div>
+
+      <div class="project-card">
+        <span class="impact">Audience precision</span>
+        <h3>IMT Customer Segmentation</h3>
+        <p>Built a custom segmentation model for International Money Transfer users based on transaction frequency, demographics, transfer purpose, occupation, source of funds, and activity patterns — giving business teams the audience insight to market to the right customers.</p>
+        <div class="stack">Python · SQL · Feature Engineering</div>
+      </div>
+
+      <div class="project-card">
+        <span class="impact">Cross-product visibility</span>
+        <h3>Revenue Dashboards &amp; Data Marts</h3>
+        <p>Designed automated revenue dashboards spanning Lending, Bulk SMS, IMT, and Payments — tracking gross revenue, net revenue, and usage — backed by the data pipelines and data marts I built to power them.</p>
+        <div class="stack">Metabase · SQL · BigQuery · ETL</div>
+      </div>
+
+      <div class="project-card">
+        <span class="impact">-60% manual processing</span>
+        <h3>NLP Document Extraction</h3>
+        <p>Led development of Natural Language Processing algorithms to automate text extraction from documents, significantly cutting down manual processing time and freeing the team for higher-value analysis.</p>
+        <div class="stack">Python · spaCy · NLP</div>
+      </div>
+
+      <div class="project-card">
+        <span class="impact">+50% decision speed</span>
+        <h3>Multi-Country Market Analysis</h3>
+        <p>Analyzed product performance for a multi-country product across Kenya, Tanzania, DRC, Ghana, Mozambique, and Zambia, building 15+ interactive dashboards that identified key growth markets and sped up executive decision-making.</p>
+        <div class="stack">Power BI · Tableau · Looker Studio</div>
+      </div>
+
+      <div class="project-card">
+        <span class="impact">-90% communication gaps</span>
+        <h3>Automated Delivery-Failure Alerts</h3>
+        <p>Built an automated Python alert system that flagged SMS delivery failures the moment they happened, replacing a reactive process with proactive monitoring for the wider team.</p>
+        <div class="stack">Python · Automation</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+    <h2 class="section-heading">Where I've worked</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="when">Feb 2025 – Present</div>
+        <h3>Data Scientist</h3>
+        <div class="org">Roamtech Solutions Ltd, Nairobi</div>
+        <p>Leading predictive modeling, customer segmentation, revenue dashboards, and data pipeline work across the company's lending, messaging, IMT, and payments products, while managing a team of 4 junior analysts and data interns.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">Mar 2023 – Jan 2025</div>
+        <h3>Data Analyst</h3>
+        <div class="org">Roamtech Solutions Ltd, Nairobi</div>
+        <p>Built 5+ dashboards across BI tools, ran multi-country market analysis, engineered pipelines into BigQuery, and reduced manual reporting effort by 40% through automated daily reports.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">Jan 2024 – May 2024</div>
+        <h3>Data Analyst (Contract)</h3>
+        <div class="org">Adept Technologies Ltd, Nairobi</div>
+        <p>Built performance dashboards for 50+ call center agents, prepared 100K+ records for AI model training, and delivered HR analytics that contributed to a 10% drop in employee turnover.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">Sep 2022 – Feb 2023</div>
+        <h3>Data Intern</h3>
+        <div class="org">Roamtech Solutions Ltd, Nairobi</div>
+        <p>Supported Finance with MySQL reporting, optimized 20+ queries for a 40% speed improvement, and reconciled loan repayments to 99.5% accuracy.</p>
+      </div>
+    </div>
+
+    <h2 class="section-heading" style="margin-top:48px;">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="when">Jan 2022 – Present</div>
+        <h3>MSc Mathematics &amp; Computer Science (Statistics)</h3>
+        <p>Multimedia University of Kenya</p>
+      </div>
+      <div class="edu-card">
+        <div class="when">2017 – 2021</div>
+        <h3>BSc Mathematics &amp; Computer Science (Statistics)</h3>
+        <p>Multimedia University of Kenya · Second Class Upper Division</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <h2>Let's talk data</h2>
+    <p>Open to Data Analyst, Data Scientist, and Data Engineering roles. The fastest way to reach me is by email.</p>
+    <div class="contact-links">
+      <a href="mailto:elijahteresia@gmail.com">Email</a>
+      <a href="https://github.com/tess8820" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">GitLab</a>
+    </div>
+    <div class="fine">© 2026 Teresia M. Elijah · Nairobi, Kenya</div>
+  </div>
+</footer>
 
 </body>
 </html>
